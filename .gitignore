@@ -1,0 +1,14 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Node.js
+node_modules/
+npm-debug.log
+
+# User Settings
+SL_Settings.json
+
+# OS specific
+.DS_Store

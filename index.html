@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sober Panel</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+    <div class="container">
+        <aside class="sidebar">
+            <div>
+                <header>
+                    <div class="title-block">
+                        <h1>Sober Panel</h1>
+                    </div>
+                </header>
+
+                <nav class="sidebar-nav">
+                    <button id="add-profile-btn" class="nav-btn" title="Create New Profile"><i class='bx bxs-user-plus icon'></i> <span class="label">Create Profile</span></button>
+                    <button id="create-group-btn" class="nav-btn" title="Create New Group"><i class='bx bxs-folder-plus icon'></i> <span class="label">Create Group</span></button>
+                    <button id="launch-selected-btn" class="nav-btn btn-launch" title="Launch Selected Profiles"><i class='bx bxs-rocket icon'></i> <span class="label">Launch</span></button>
+                    <button id="kill-all-btn" class="nav-btn btn-danger" title="Stop All Sessions"><i class='bx bxs-stop-circle icon'></i> <span class="label">Stop All</span></button>
+                    <button id="manage-groups-btn" class="nav-btn" title="Manage All Groups" style="display: none;"><i class='bx bxs-wrench icon'></i> <span class="label">Manage Groups</span></button>
+                </nav>
+                
+                <div id="views-container">
+                    <hr class="separator-line">
+                    <h2 class="sidebar-subtitle">VIEWS</h2>
+                    <div class="sidebar-nav">
+                        <button id="view-all-profiles-btn" class="nav-btn active" title="Show All Profiles"><i class='bx bxs-user-detail icon'></i> <span class="label">All Profiles</span></button>
+                        <button id="view-groups-btn" class="nav-btn" title="Show Groups"><i class='bx bxs-collection icon'></i> <span class="label">Groups</span></button>
+                    </div>
+                </div>
+            </div>
+            
+            <footer>
+                <button id="settings-btn" class="nav-btn" title="Settings"><i class='bx bxs-cog icon'></i> <span class="label">Settings</span></button>
+                <p>Connection Status: <span id="connection-status">🔴 Disconnected</span></p>
+            </footer>
+        </aside>
+
+        <main class="main-content">
+            <div class="toolbar">
+                <input type="text" id="search-bar" placeholder="Search profiles...">
+                <select id="status-filter">
+                    <option value="all">All Statuses</option>
+                    <option value="fresh">🟢 Fresh Session</option>
+                    <option value="old">🟡 Old Session</option>
+                    <option value="expired">🔴 Expired</option>
+                    <option value="empty">🔴 Empty</option>
+                    <option value="not_logged_in">⚪ Not Logged In</option>
+                </select>
+                <input type="text" id="tag-filter" placeholder="Filter by tag...">
+            </div>
+            
+            <div id="profile-list" class="profile-grid"></div>
+            <div id="groups-view-content" class="group-card-grid" style="display: none;"></div>
+
+            <div id="connection-error-overlay">
+                <div class="error-box">
+                    <i class='bx bx-plug bx-spin' ></i>
+                    <h2>Connection Lost</h2>
+                    <p>Attempting to reconnect to the backend server...</p>
+                    <small>Ensure the <code>main.py</code> script is running in your terminal.</small>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Dynamic Elements: Modals, Context Menu, Toast -->
+    <div id="toast" class=""></div>
+    <div id="context-menu" class="context-menu"></div>
+    <div id="modal-backdrop" class="modal-backdrop"></div>
+
+    <div id="metadata-modal" class="modal">
+        <h3 id="metadata-modal-title">Edit Metadata</h3>
+        <label for="profile-icon-input">Profile Icon (emoji):</label>
+        <input type="text" id="profile-icon-input" maxlength="2">
+        <label for="profile-tags-input">Tags (comma-separated):</label>
+        <input type="text" id="profile-tags-input" placeholder="work, project-x, testing">
+        <div class="modal-actions">
+            <button id="metadata-save-btn" class="btn-primary">Save</button>
+            <button id="metadata-cancel-btn">Cancel</button>
+        </div>
+    </div>
+
+    <div id="create-profile-modal" class="modal">
+        <h3>Create New Profile</h3>
+        <label for="new-profile-name">Profile Name:</label>
+        <input type="text" id="new-profile-name" placeholder="New Profile Name">
+        <label for="copy-from-select">Copy data from:</label>
+        <select id="copy-from-select">
+            <option value="">-- Create Empty --</option>
+        </select>
+        <div class="modal-actions">
+            <button id="create-profile-confirm-btn" class="btn-primary">Create</button>
+            <button id="create-profile-cancel-btn">Cancel</button>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="modal">
+        <h3>Settings</h3>
+        <div class="settings-group">
+            <h4>Information</h4>
+            <p class="dir-display">Profile Directory: <code id="base-dir-display">Loading...</code></p>
+        </div>
+        <div class="settings-group">
+            <h4>Launch Options</h4>
+            <div class="launch-options">
+                 <label class="checkbox-label"><input type="checkbox" id="staggered-launch-checkbox"> Staggered Launch</label>
+                <div class="delay-input-wrapper"><input type="number" id="staggered-delay-input" value="5" min="1"> <span>seconds</span></div>
+            </div>
+        </div>
+         <div class="settings-group">
+            <h4>Appearance</h4>
+            <div class="theme-switcher">
+                <span>LIGHT</span>
+                <label class="switch"><input type="checkbox" id="theme-toggle-checkbox"><span class="slider round"></span></label>
+                <span>DARK</span>
+            </div>
+        </div>
+        <div class="modal-actions"><button id="settings-close-btn" class="btn-primary">Close</button></div>
+    </div>
+
+    <div id="name-input-modal" class="modal">
+        <h3 id="name-input-title">Name Input</h3>
+        <label for="name-input-field" id="name-input-label">New Name:</label>
+        <input type="text" id="name-input-field">
+        <div class="modal-actions">
+            <button id="name-input-confirm-btn" class="btn-primary">Confirm</button>
+            <button id="name-input-cancel-btn">Cancel</button>
+        </div>
+    </div>
+
+    <div id="groups-modal" class="modal" style="max-width: 600px;">
+        <h3>Manage Groups</h3>
+        <div class="groups-modal-layout">
+            <div class="groups-list-panel">
+                <h4>Current Groups</h4>
+                <div id="groups-modal-list"></div>
+            </div>
+            <div class="group-editor-panel">
+                <h4>Group Editor</h4>
+                <div id="group-editor-content">
+                    <p>Select a group to edit.</p>
+                </div>
+            </div>
+        </div>
+        <div class="modal-actions">
+            <button id="groups-modal-close-btn" class="btn-primary">Close</button>
+        </div>
+    </div>
+
+    <div id="delete-confirm-modal" class="modal">
+        <h3>Confirm Deletion</h3>
+        <p>Are you sure you want to permanently delete the following profiles? This action cannot be undone.</p>
+        <div id="delete-profile-list" class="delete-list"></div>
+        <div class="modal-actions">
+            <button id="delete-confirm-btn" class="btn-danger">Delete</button>
+            <button id="delete-cancel-btn">Cancel</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
