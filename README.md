@@ -1,79 +1,72 @@
-# Sober Panel Desktop
+# Sober Panel
 
 ![Sober Panel Screenshot](Screenshot.png)
 
-A cross-platform desktop application built with Electron and Python to manage, launch, and organize Sober browser profiles with ease.
+A cross-platform desktop application built with Electron and Python to manage, launch, and organize Sober App profiles with ease.
+
+This panel provides a user-friendly graphical interface to handle all your profiles, eliminating the need for complex command-line operations.
+
+## What is Sober?
+
+[Sober](https://sober.vinegarhq.org/) is an unofficial, high-performance native port of **Roblox for Linux**. It allows users to play Roblox without emulators like Wine, often resulting in better performance than the official Windows client.
+
+Sober achieves this by creating isolated profiles for each instance. While this is powerful for managing multiple accounts, it can become cumbersome to handle many profiles manually via the terminal.
+
+**Sober Panel was created to solve exactly this problem.** It provides a simple and efficient graphical interface for all your Roblox profile management needs, making it the perfect companion for any serious Sober user.
 
 ## Features
 
 -   **Profile Management**: Automatically scans and lists all your Sober profiles, including the Main Profile.
 -   **Create & Clone**: Easily create new, empty profiles or clone them from existing ones.
--   **Launch Profiles**: Launch single or multiple profiles simultaneously.
--   **Staggered Launch**: Configure a delay between launches to avoid rate-limiting or system overload.
 -   **Group Management**: Organize profiles into logical groups (e.g., "Work," "Project X") and launch an entire group with one click.
+-   **Staggered Launch**: Configure a delay between launches to avoid rate-limiting or system overload.
 -   **Metadata**: Add custom icons (emojis) and tags to profiles for better organization and filtering.
 -   **Real-time Status**: See which profiles are running, crashed, or idle with a live-updating UI.
 -   **Dark & Light Themes**: Switch between themes for your viewing comfort.
 
-## Tech Stack
+## Installation (Ubuntu/Debian-based Linux)
 
--   **Frontend**: HTML, CSS, Vanilla JavaScript
--   **Backend**: Python, Flask, Flask-SocketIO
--   **Desktop Shell**: Electron
--   **Browser Automation**: Relies on Sober's command-line capabilities.
+Getting started is incredibly simple thanks to the setup script.
 
-## Prerequisites
+### Prerequisites
 
-Before you begin, ensure you have the following installed on your system (Linux/Ubuntu guide):
+All you need is a fresh Ubuntu-based system with:
+-   `git` and `curl` installed.
+-   `sudo` (administrator) privileges.
 
--   [Sober Browser](https://flathub.org/apps/org.vinegarhq.Sober) (installed via Flatpak)
--   [Python 3.8+](https://www.python.org/)
--   [Node.js v18+](https://nodejs.org/) (with npm)
--   [Flatpak](https://flatpak.org/)
+### 1. Clone the Repository
 
-## Installation & Setup
+First, clone this repository to your local machine and navigate into the directory.
 
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/Nopals-sub/SoberPanel.git
-    cd SoberPanel
-    ```
+```bash
+git clone https://github.com/Nopals-sub/SoberPanel.git
+cd SoberPanel
+```
 
-2.  **Set up the Python environment:**
-    It is highly recommended to use a virtual environment.
-    ```bash
-    # Create a virtual environment
-    python3 -m venv venv
+### 2. Run the Setup Script
 
-    # Activate it
-    source venv/bin/activate
+Next, make the setup script executable and run it. This script will automatically install Sober Browser, Node.js, Python tools, and all project dependencies.
 
-    # Install Python dependencies
-    pip install -r requirements.txt
-    ```
+```bash
+# Make the script executable
+chmod +x setup.sh
 
-3.  **Install Node.js dependencies:**
-    This will install Electron and other necessary packages.
-    ```bash
-    npm install
-    ```
+# Run the script
+./setup.sh
+```
 
-4.  **Run the application:**
-    With the Python virtual environment still active, start the application.
-    ```bash
-    npm start
-    ```
-    The application window should appear, and it will automatically start the Python backend server.
+The script will guide you through the installation process.
 
-## Usage
+### 3. Launch the Application
 
--   Use the sidebar to create new profiles or groups.
--   Click on profile cards to select them for a group launch.
--   Right-click on a profile card to access options like Launch, Edit, Clone, Rename, or Delete.
--   Use the toolbar to search, or filter by status and tags.
--   Manage your groups from the "Groups" view or the "Manage Groups" button.
--   Configure launch delay and theme in the Settings modal.
+Once the setup script is complete, it will print the final instructions. To run the app, simply:
 
-## License
+```bash
+# 1. Activate the Python virtual environment
+source venv/bin/activate
 
-This project is licensed under the MIT License. See the `LICENSE` file for details.
+# 2. Start the desktop application
+npm start
+```
+
+That's it! The Sober Panel window will now open.
